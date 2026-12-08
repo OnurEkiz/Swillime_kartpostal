@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutlu Noeller Sevgilim 🎄✨</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Lora', serif;
+            font-style: italic;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #1e3a2f 0%, #11241d 60%, #091410 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #karCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Sağ Üst Müzik Kontrol Düğmesi */
+        .melodi-btn {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 50;
+            background: rgba(250, 237, 205, 0.14);
+            backdrop-filter: blur(6px);
+            border: 1px solid #d4a373;
+            color: #faedcd;
+            padding: 7px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: none;
+            transition: background 0.3s ease;
+        }
+        .melodi-btn:hover { background: rgba(250, 237, 205, 0.25); }
+
+        /* --- 1. AŞAMA: KIRMIZI NOEL ZARFI --- */
+        .zarf-alani {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .zarf {
+            position: relative;
+            width: 340px;
+            height: 220px;
+            background: linear-gradient(145deg, #9b1c31, #6e1222);
+            border-radius: 10px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            border: 1.5px solid #d4a373;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.4s ease;
+        }
+
+        .zarf:hover {
+            transform: translateY(-8px) scale(1.03);
+        }
+
+        .zarf-kapak {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 170px solid transparent;
+            border-right: 170px solid transparent;
+            border-top: 125px solid #b5223b;
+            transform-origin: top;
+            transition: transform 0.7s ease;
+            z-index: 3;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+        }
+
+        .zarf-alani.aciliyor .zarf-kapak {
+            transform: rotateX(180deg);
+        }
+
+        .muhur {
+            position: relative;
+            z-index: 4;
+            width: 58px;
+            height: 58px;
+            background: radial-gradient(circle, #f3d59b, #c59145);
+            border-radius: 50%;
+            border: 2px dashed #7a521c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            font-style: normal;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+            margin-top: 15px;
+        }
+
+        .zarf-not {
+            margin-top: 18px;
+            color: #faedcd;
+            font-size: 16px;
+            font-weight: 600;
+            animation: nabiz 2s infinite;
+        }
+
+        @keyframes nabiz {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .zarf-alani.gizle {
+            opacity: 0;
+            transform: scale(1.1) translateY(-20px);
+            pointer-events: none;
+        }
+
+        /* --- 2. AŞAMA: 3D DÖNEN KARTPOSTAL --- */
+        .kart-kapsayici {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
+            opacity: 0;
+            transform: translateY(30px) scale(0.95);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .kart-kapsayici.goster {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .ust-bilgi {
+            color: #faedcd;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .sahne {
+            width: 680px;
+            max-width: 94vw;
+            height: 450px;
+            perspective: 2000px;
+        }
+
+        .kart {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .kart.dondu {
+            transform: rotateY(180deg);
+        }
+
+        .yuz {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 14px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.55);
+            overflow: hidden;
+        }
+
+        .on-yuz {
+            background: #fdf8f2;
+            padding: 15px;
+            border: 2px solid #d4a373;
+        }
+
+        .foto-cerceve {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1.5px solid #e6ccb2;
+        }
+
+        .foto-cerceve img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.07);
+            object-position: left 25%;
+            display: block;
+        }
+
+        .on-yazi {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(13, 27, 42, 0.94) 0%, rgba(13, 27, 42, 0.55) 55%, transparent 100%);
+            padding: 45px 24px 18px;
+            color: #faedcd;
+            text-align: left;
+        }
+
+        .on-yazi h2 {
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 4px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+        }
+
+        .on-yazi span {
+            font-size: 15px;
+            font-weight: 600;
+            opacity: 0.95;
+        }
+        .arka-yuz {
+            transform: rotateY(180deg);
+            background: #fcf6eb;
+            background-image: radial-gradient(#e5dac8 0.7px, transparent 0.7px);
+            background-size: 14px 14px;
+            border: 2px solid #d4a373;
+            padding: 32px 34px;
+            display: grid;
+            grid-template-columns: 1.35fr 1px 1fr;
+            gap: 24px;
+            color: #3d2c24;
+        }
+
+        .mesaj-alani {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+        }
+
+        .mesaj-alani h3 {
+            color: #9b1c31;
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .mesaj-metni {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.65;
+            color: #3d2c24;
+        }
+
+        .imza {
+            font-size: 20px;
+            color: #1e3a2f;
+            font-weight: 700;
+            text-align: right;
+            margin-top: 14px;
+        }
+
+        .orta-cizgi {
+            background: #d4a373;
+            height: 85%;
+            align-self: center;
+            opacity: 0.6;
+        }
+
+        .posta-alani {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .pul-ve-damga {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            position: relative;
+        }
+
+        .posta-pulu {
+            width: 74px;
+            height: 88px;
+            background: #9b1c31;
+            border: 3px dashed #fcf6eb;
+            outline: 2px solid #9b1c31;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #faedcd;
+        }
+
+        .posta-pulu span { font-size: 26px; font-style: normal; }
+        .posta-pulu small { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; margin-top: 4px; }
+
+        .damga {
+            position: absolute;
+            right: 50px;
+            width: 70px;
+            height: 70px;
+            border: 2px solid rgba(61, 44, 36, 0.45);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 700;
+            color: rgba(61, 44, 36, 0.65);
+            transform: rotate(-18deg);
+        }
+
+        .satir {
+            border-bottom: 1.5px solid #cbb69d;
+            padding: 9px 4px 5px;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #5c4336;
+            text-align: left;
+        }
+
+        @media (max-width: 768px) {
+            .zarf { width: 300px; height: 195px; }
+            .zarf-kapak { border-left: 150px solid transparent; border-right: 150px solid transparent; border-top: 110px solid #b5223b; }
+            .sahne { height: 530px; }
+            .on-yazi h2 { font-size: 24px; }
+            .arka-yuz { grid-template-columns: 1fr; grid-template-rows: auto 1px auto; padding: 20px; gap: 12px; overflow-y: auto; }
+            .orta-cizgi { width: 100%; height: 1px; }
+            .mesaj-metni { font-size: 16.5px; }
+            .satir { font-size: 13.5px; padding: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="karCanvas"></canvas>
+
+    <button class="melodi-btn" id="melodiBtn" onclick="melodiDegistir()">🎵 Müzik Açık</button>
+
+    <audio id="noelSarki" loop>
+        <source src="noel-muzik.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 1. AŞAMA: MÜHÜRLÜ ZARF -->
+    <div class="zarf-alani" id="zarfKutusu" onclick="zarfiAc()">
+        <div class="zarf">
+            <div class="zarf-kapak"></div>
+            <div class="muhur">🎄</div>
+        </div>
+        <div class="zarf-not">Zarfı açmak için mühre dokun ✨</div>
+    </div>
+
+    <!-- 2. AŞAMA: 3D DÖNEN KARTPOSTAL -->
+    <div class="kart-kapsayici" id="kartKapsayici">
+        <div class="ust-bilgi">Arkasını okumak için kartpostala dokun ✨</div>
+
+        <div class="sahne">
+            <div class="kart" id="kartpostal" onclick="kartiCevir()">
+                
+                <!-- ÖN YÜZ -->
+                <div class="yuz on-yuz">
+                    <div class="foto-cerceve">
+                        <img src="noel-foto.jpg" alt="Noel Anımız">
+                        <div class="on-yazi">
+                            <h2>Mutlu Noeller Sevgilim 🎄</h2>
+                            <span>Seninle geçireceğim en güzel kış...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ARKA YÜZ -->
+                <div class="yuz arka-yuz">
+                    <div class="mesaj-alani">
+                        <div>
+                            <h3>Canım Sevgilim,</h3>
+                            <p class="mesaj-metni">
+                                Mevsim kış olabilir ama soğuk bir günde içimi ısıtan tek şey senin varlığın. Bu yılın bana en güzel hediyesi sensin balım; yeni yılda da her şeyim sen ol.
+                            </p>
+                        </div>
+                        <div class="imza">Seni çok seviyorum ❤️</div>
+                    </div>
+
+                    <div class="orta-cizgi"></div>
+
+                    <div class="posta-alani">
+                        <div class="pul-ve-damga">
+                            <div class="damga">
+                                <strong>25 ARALIK</strong>
+                                <span>KALBİMDEN</span>
+                            </div>
+                            <div class="posta-pulu">
+                                <span>🎄</span>
+                                <small>Noel 2026</small>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="satir"><strong>Kime:</strong> Dünyanın En Güzel Kadınına</div>
+                            <div class="satir"><strong>Adres:</strong> Kalbimin Tam Ortası</div>
+                            <div class="satir"><strong>Not:</strong> Yeni yıl bize hep güzellikler getirsin ✨</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sarki = document.getElementById('noelSarki');
+        sarki.volume = 0.3;
+        const melodiBtn = document.getElementById('melodiBtn');
+        let melodiAcik = false;
+
+        function zarfiAc() {
+            const zarf = document.getElementById('zarfKutusu');
+            const kartAlan = document.getElementById('kartKapsayici');
+
+            sarki.play().then(() => {
+                melodiAcik = true;
+                melodiBtn.style.display = 'block';
+                melodiBtn.innerText = '🎵 Müzik Açık';
+            }).catch(() => {});
+
+            zarf.classList.add('aciliyor');
+
+            setTimeout(() => {
+                zarf.classList.add('gizle');
+                setTimeout(() => {
+                    zarf.style.display = 'none';
+                    kartAlan.style.display = 'flex';
+                    setTimeout(() => kartAlan.classList.add('goster'), 50);
+                }, 500);
+            }, 600);
+        }
+
+        function melodiDegistir() {
+            if (melodiAcik) {
+                sarki.pause();
+                melodiAcik = false;
+                melodiBtn.innerText = '🔇 Müzik Kapalı';
+            } else {
+                sarki.play();
+                melodiAcik = true;
+                melodiBtn.innerText = '🎵 Müzik Açık';
+            }
+        }
+
+        function kartiCevir() {
+            document.getElementById('kartpostal').classList.toggle('dondu');
+        }
+
+        // --- KAR YAĞIŞI ANİMASYONU ---
+        const canvas = document.getElementById('karCanvas');
+        const ctx = canvas.getContext('2d');
+        let w, h, karlar = [];
+
+        function boyutla() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', boyutla);
+        boyutla();
+
+        for (let i = 0; i < 90; i++) {
+            karlar.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 3 + 1,
+                hizY: Math.random() * 1 + 0.4,
+                hizX: Math.random() * 0.6 - 0.3
+            });
+        }
+
+        function karCiz() {
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
+            karlar.forEach(k => {
+                k.y += k.hizY;
+                k.x += k.hizX;
+                if (k.y > h) { k.y = -10; k.x = Math.random() * w; }
+                ctx.beginPath();
+                ctx.arc(k.x, k.y, k.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(karCiz);
+        }
+        karCiz();
+    </script>
+
+</body>
+</html>
