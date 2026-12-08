@@ -6,13 +6,7 @@
     <title>Mutlu Noeller Sevgilim 🎄✨</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Lora', serif;
-            font-style: italic;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
             background: radial-gradient(circle at top, #1e3a2f 0%, #11241d 60%, #091410 100%);
@@ -21,6 +15,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
             padding: 20px;
             overflow: hidden;
             position: relative;
@@ -35,7 +30,6 @@
             z-index: 1;
         }
 
-        /* Sağ Üst Müzik Kontrol Düğmesi */
         .melodi-btn {
             position: fixed;
             top: 18px;
@@ -47,7 +41,8 @@
             color: #faedcd;
             padding: 7px 16px;
             border-radius: 25px;
-            font-size: 14px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 15px;
             font-weight: 600;
             cursor: pointer;
             display: none;
@@ -115,7 +110,6 @@
             align-items: center;
             justify-content: center;
             font-size: 26px;
-            font-style: normal;
             box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
             margin-top: 15px;
         }
@@ -123,8 +117,8 @@
         .zarf-not {
             margin-top: 18px;
             color: #faedcd;
-            font-size: 16px;
-            font-weight: 600;
+            font-size: 18px;
+            font-style: italic;
             animation: nabiz 2s infinite;
         }
 
@@ -157,8 +151,8 @@
 
         .ust-bilgi {
             color: #faedcd;
-            font-size: 16px;
-            font-weight: 600;
+            font-size: 17px;
+            font-style: italic;
             margin-bottom: 14px;
             text-align: center;
         }
@@ -229,16 +223,15 @@
         }
 
         .on-yazi h2 {
-            font-size: 30px;
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 4px;
+            font-family: 'Caveat', cursive;
+            font-size: 38px;
+            line-height: 1.1;
             text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
         }
 
         .on-yazi span {
-            font-size: 15px;
-            font-weight: 600;
+            font-size: 16px;
+            font-style: italic;
             opacity: 0.95;
         }
         .arka-yuz {
@@ -262,25 +255,28 @@
         }
 
         .mesaj-alani h3 {
+            font-family: 'Caveat', cursive;
             color: #9b1c31;
-            font-size: 25px;
+            font-size: 34px;
             font-weight: 700;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .mesaj-metni {
-            font-size: 18px;
+            font-family: 'Caveat', cursive;
+            font-size: 26px;
             font-weight: 600;
-            line-height: 1.65;
+            line-height: 1.45;
             color: #3d2c24;
         }
 
         .imza {
-            font-size: 20px;
+            font-family: 'Caveat', cursive;
+            font-size: 27px;
             color: #1e3a2f;
             font-weight: 700;
             text-align: right;
-            margin-top: 14px;
+            margin-top: 12px;
         }
 
         .orta-cizgi {
@@ -316,8 +312,8 @@
             color: #faedcd;
         }
 
-        .posta-pulu span { font-size: 26px; font-style: normal; }
-        .posta-pulu small { font-size: 10px; font-weight: 700; letter-spacing: 0.5px; margin-top: 4px; }
+        .posta-pulu span { font-size: 26px; }
+        .posta-pulu small { font-size: 10px; letter-spacing: 1px; margin-top: 4px; }
 
         .damga {
             position: absolute;
@@ -330,30 +326,46 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            font-size: 9px;
-            font-weight: 700;
-            color: rgba(61, 44, 36, 0.65);
+            font-size: 10px;
+            color: rgba(61, 44, 36, 0.6);
             transform: rotate(-18deg);
         }
 
         .satir {
             border-bottom: 1.5px solid #cbb69d;
-            padding: 9px 4px 5px;
-            font-size: 14.5px;
+            padding: 8px 4px 4px;
+            font-family: 'Caveat', cursive;
+            font-size: 21px;
             font-weight: 600;
             color: #5c4336;
             text-align: left;
         }
 
+        /* --- GELİŞTİRİLMİŞ MOBİL UYUMLULUK (CAVEAT EL YAZISI İÇİN) --- */
         @media (max-width: 768px) {
+            body { padding: 14px; }
             .zarf { width: 300px; height: 195px; }
             .zarf-kapak { border-left: 150px solid transparent; border-right: 150px solid transparent; border-top: 110px solid #b5223b; }
-            .sahne { height: 530px; }
-            .on-yazi h2 { font-size: 24px; }
-            .arka-yuz { grid-template-columns: 1fr; grid-template-rows: auto 1px auto; padding: 20px; gap: 12px; overflow-y: auto; }
+            
+            .sahne { height: 550px; max-height: 82vh; }
+            .on-yazi h2 { font-size: 32px; }
+            
+            .arka-yuz { 
+                grid-template-columns: 1fr; 
+                grid-template-rows: auto 1px auto; 
+                padding: 22px 20px; 
+                gap: 14px; 
+                overflow-y: auto; 
+            }
             .orta-cizgi { width: 100%; height: 1px; }
-            .mesaj-metni { font-size: 16.5px; }
-            .satir { font-size: 13.5px; padding: 5px; }
+            
+            .mesaj-alani h3 { font-size: 30px; margin-bottom: 8px; }
+            .mesaj-metni { font-size: 24px; line-height: 1.4; }
+            .imza { font-size: 25px; margin-top: 8px; }
+            
+            .posta-pulu { width: 60px; height: 72px; }
+            .damga { right: 42px; width: 58px; height: 58px; font-size: 8.5px; }
+            .satir { font-size: 20px; padding: 6px 2px 4px; }
         }
     </style>
 </head>
@@ -476,7 +488,6 @@
             document.getElementById('kartpostal').classList.toggle('dondu');
         }
 
-        // --- KAR YAĞIŞI ANİMASYONU ---
         const canvas = document.getElementById('karCanvas');
         const ctx = canvas.getContext('2d');
         let w, h, karlar = [];
